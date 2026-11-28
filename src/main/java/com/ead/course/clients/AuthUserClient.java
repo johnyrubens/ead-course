@@ -27,6 +27,7 @@ public class AuthUserClient {
     @Value("${ead.api.url.authuser}")
     String baseUrlAuthuser;
 
+
     final RestClient restClient;
 
     public AuthUserClient(RestClient.Builder restClientBuilder) {
@@ -36,6 +37,7 @@ public class AuthUserClient {
     public Page<UserRecordDto> getAllUsersByCourse(UUID courseId, Pageable pageable){
         String url =   baseUrlAuthuser + "/users?courseId=" + courseId + "&page=" + pageable.getPageNumber() + "&size="
                 + pageable.getPageSize() + "&sort=" + pageable.getSort().toString().replaceAll(": ", ",");
+
         logger.debug("Request URL: {} ", url);
 
         try{
